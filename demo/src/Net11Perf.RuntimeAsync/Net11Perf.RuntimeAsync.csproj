@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Runtime Async compares two *lowerings* of the same C# code on the same .NET 11 runtime:
+      - classic compiler-generated state machines (opted out per method with [RuntimeAsyncMethodGeneration(false)])
+      - runtime async (the JIT/VM own suspension and resumption)
+    The feature switch below turns runtime async on for this assembly.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>Net11Perf.RuntimeAsync</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+</Project>

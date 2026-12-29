@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Net11Perf.Benchmarks/Net11Perf.Benchmarks.csproj" />
+    <Project Path="src/Net11Perf.RuntimeAsync/Net11Perf.RuntimeAsync.csproj" />
+  </Folder>
+</Solution>
